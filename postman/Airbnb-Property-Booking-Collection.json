@@ -1,0 +1,399 @@
+{
+  "info": {
+    "name": "Airbnb Property Booking Backend API",
+    "_postman_id": "d8f0c4b4-5b3a-4a7c-bf31-123456789abc",
+    "description": "Complete Postman Collection for Airbnb-Like Property Booking Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "User APIs",
+      "item": [
+        {
+          "name": "Create Host",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "url": "{{baseUrl}}/api/users",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  "name": "Sachin Kudari",\n  "email": "[sachin.host@gmail.com](mailto:sachin.host@gmail.com)",\n  "role": "HOST"\n}"
+        }
+        }
+        },
+        {
+        "name": "Create Guest",
+        "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/users",
+        "body": {
+        "mode": "raw",
+        "raw": "{\n  "name": "Amit Verma",\n  "email": "[amit.guest@gmail.com](mailto:amit.guest@gmail.com)",\n  "role": "GUEST"\n}"
+        }
+        }
+        },
+        {
+        "name": "Get All Users",
+        "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+        }
+        },
+        {
+        "name": "Get User By Id",
+        "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1"
+        }
+        },
+        {
+        "name": "Get All Hosts",
+        "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/hosts"
+        }
+        },
+        {
+        "name": "Get All Guests",
+        "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/guests"
+        }
+        },
+        {
+        "name": "Get User By Email",
+        "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/email/sachin.host@gmail.com"
+        }
+        },
+        {
+        "name": "Update User",
+        "request": {
+        "method": "PUT",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/users/1",
+        "body": {
+        "mode": "raw",
+        "raw": "{\n  "name": "Sachin Updated",\n  "email": "[sachin.host@gmail.com](mailto:sachin.host@gmail.com)",\n  "role": "HOST"\n}"
+        }
+        }
+        },
+        {
+        "name": "Delete User",
+        "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/users/2"
+        }
+        }
+      ]
+    },
+
+    ```
+    {
+    "name": "Property APIs",
+    "item": [
+    {
+    "name": "Create Property",
+    "request": {
+    "method": "POST",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/properties",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"title\": \"Luxury Apartment Bangalore\",\n  \"description\": \"Luxury apartment near HITEC City\",\n  \"location\": \"Bangalore\",\n  \"pricePerNight\": 4500,\n  \"hostId\": 1\n}"
+    }
+    }
+    },
+    {
+    "name": "Get All Properties",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties"
+    }
+    },
+    {
+    "name": "Get Property By Id",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/1"
+    }
+    },
+    {
+    "name": "Search Property",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/search?location=Bangalore"
+    }
+    },
+    {
+    "name": "Property By Price Range",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/price?minPrice=1000&maxPrice=10000"
+    }
+    },
+    {
+    "name": "Popular Properties",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/popular"
+    }
+    },
+    {
+    "name": "Properties By Location",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/location?location=Hyderabad"
+    }
+    },
+    {
+    "name": "Properties By Host",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/properties/host/1"
+    }
+    },
+    {
+    "name": "Update Property",
+    "request": {
+    "method": "PUT",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/properties/1",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"title\": \"Updated Apartment\",\n  \"description\": \"Updated Description\",\n  \"location\": \"Bangalore\",\n  \"pricePerNight\": 5500,\n  \"hostId\": 1\n}"
+    }
+    }
+    },
+    {
+    "name": "Delete Property",
+    "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/properties/1"
+    }
+    }
+    ]
+    },
+
+    {
+    "name": "Availability APIs",
+    "item": [
+    {
+    "name": "Create Availability",
+    "request": {
+    "method": "POST",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/availability",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"propertyId\": 1,\n  \"availableFrom\": \"2026-06-01\",\n  \"availableTo\": \"2026-12-31\"\n}"
+    }
+    }
+    },
+    {
+    "name": "Get All Availability",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/availability"
+    }
+    },
+    {
+    "name": "Get Availability By Id",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/availability/1"
+    }
+    },
+    {
+    "name": "Get Availability By Property",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/availability/property/1"
+    }
+    },
+    {
+    "name": "Update Availability",
+    "request": {
+    "method": "PUT",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/availability/1",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"propertyId\": 1,\n  \"availableFrom\": \"2026-08-01\",\n  \"availableTo\": \"2026-12-31\"\n}"
+    }
+    }
+    },
+    {
+    "name": "Delete Availability",
+    "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/availability/1"
+    }
+    }
+    ]
+    },
+
+    {
+    "name": "Booking APIs",
+    "item": [
+    {
+    "name": "Create Booking",
+    "request": {
+    "method": "POST",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/bookings",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"propertyId\": 1,\n  \"guestId\": 2,\n  \"startDate\": \"2026-07-10\",\n  \"endDate\": \"2026-07-12\"\n}"
+    }
+    }
+    },
+    {
+    "name": "Get All Bookings",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings"
+    }
+    },
+    {
+    "name": "Get Booking By Id",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings/1"
+    }
+    },
+    {
+    "name": "Cancel Booking",
+    "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/bookings/1/cancel"
+    }
+    },
+    {
+    "name": "Complete Booking",
+    "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/bookings/1/complete"
+    }
+    },
+    {
+    "name": "Host Bookings",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings/host/1"
+    }
+    },
+    {
+    "name": "Guest Bookings",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings/guest/2"
+    }
+    },
+    {
+    "name": "Property Statistics",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings/stats/1"
+    }
+    },
+    {
+    "name": "Popular Properties Statistics",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/bookings/popular"
+    }
+    },
+    {
+    "name": "Delete Booking",
+    "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/bookings/1"
+    }
+    }
+    ]
+    },
+
+    {
+    "name": "Review APIs",
+    "item": [
+    {
+    "name": "Create Review",
+    "request": {
+    "method": "POST",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/reviews",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"propertyId\": 1,\n  \"guestId\": 2,\n  \"rating\": 5,\n  \"comment\": \"Excellent stay and hospitality\"\n}"
+    }
+    }
+    },
+    {
+    "name": "Get All Reviews",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews"
+    }
+    },
+    {
+    "name": "Get Review By Id",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews/1"
+    }
+    },
+    {
+    "name": "Reviews By Property",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews/property/1"
+    }
+    },
+    {
+    "name": "Average Rating",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews/property/1/rating"
+    }
+    },
+    {
+    "name": "Reviews By Guest",
+    "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/reviews/property/2"
+    }
+    },
+    {
+    "name": "Update Review",
+    "request": {
+    "method": "PUT",
+    "header": [{"key":"Content-Type","value":"application/json"}],
+    "url": "{{baseUrl}}/api/reviews/1",
+    "body": {
+    "mode": "raw",
+    "raw": "{\n  \"propertyId\": 1,\n  \"guestId\": 2,\n  \"rating\": 4,\n  \"comment\": \"Good stay\"\n}"
+    }
+    }
+    },
+    {
+    "name": "Delete Review",
+    "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/reviews/1"
+    }
+    }
+    ]
+    }
+    ```
+
+  ]
+}
